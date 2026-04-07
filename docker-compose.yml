@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data # Persist uploaded files and database
+      - ./backend:/app/backend # Hot reload for dev (optional, strict mode on prod)
+    environment:
+      - SECRET_KEY=your_super_secret_key_change_this
+      - ALGORITHM=HS256
+      - DATABASE_URL=sqlite:///./data/sql_app.db # Store DB in persisted volume
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    restart: always

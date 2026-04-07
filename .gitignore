@@ -1,0 +1,46 @@
+# Build and IDE
+.VSCode/
+.idea/
+*.log
+
+# Sensitive Files & Databases (NEVER UPLOAD THESE)
+secret.key
+*.db
+mental_health.db
+mhd.db
+.env
+.env.local
+
+# Python / FastAPI Backend
+backend/__pycache__/
+backend/.pytest_cache/
+backend/venv/
+backend/env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node.js / Next.js Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.DS_Store
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# ML Models and Data (Too large for GitHub)
+ml_models/
+data/
+*.h5
+*.pt
+*.pth
+*.pkl
+*.onnx
+
+# Documentation Backups
+~$*.docx
+*.asd
